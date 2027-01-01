@@ -80,7 +80,8 @@ refreshButton.addEventListener("click", async () => {
     const response = await fetch(SUPABASE_FUNCTION_URL, {
   method: "GET",
   headers: {
-    "apikey": sb_publishable_Fo3HnxjEu6ZHy-9IIoBd3A_PkMzrhHP
+    "apikey":sb_publishable_Fo3HnxjEu6ZHy-9IIoBd3A_PkMzrhHp
+    "Authorization": "Bearer sb_publishable_Fo3HnxjEu6ZHy-9IIoBd3A_PkMzrhHp"
   }
 });
     connection.textContent = "Connected";
