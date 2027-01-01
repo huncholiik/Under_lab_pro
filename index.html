@@ -152,9 +152,33 @@ refreshButton.addEventListener("click", async () => {
         title.textContent =
           event.event_name || event.name || "NBA event";
 
-        const detail = document.createElement("small");
-        detail.textContent =
-          event.event_date || event.start_time || "";
+        const const rawDate = event.event_date || event.start_time;
+
+if (rawDate) {
+  const start = new Date(rawDate);
+
+  if (!Number.isNaN(start.getTime())) {
+    const date = start.toLocaleDateString("en-US", {
+      timeZone: "America/New_York",
+      month: "short",
+      day: "numeric",
+      year: "numeric"
+    });
+
+    const time = start.toLocaleTimeString("en-US", {
+      timeZone: "America/New_York",
+      hour: "numeric",
+      minute: "2-digit",
+      timeZoneName: "short"
+    });
+
+    detail.textContent = date + " • " + time;
+  } else {
+    detail.textContent = rawDate;
+  }
+} else {
+  detail.textContent = "Game time unavailable";
+}
 
         item.append(title, detail);
         games.appendChild(item);
