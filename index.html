@@ -148,9 +148,12 @@ refreshButton.addEventListener("click", async () => {
         const item = document.createElement("div");
         item.className = "game";
 
-        const title = document.createElement("strong");
+        const awayTeam = event.teams?.find(team => team.is_away);
+        const homeTeam = event.teams?.find(team => team.is_home);
         title.textContent =
-          event.event_name || event.name || "NBA event";
+          awayTeam && homeTeam
+    ? `${awayTeam.name} ${awayTeam.mascot} vs. ${homeTeam.name} ${homeTeam.mascot}`
+    : event.schedule?.event_name || "NBA event";
         const detail = document.createElement("small");
         const rawDate = event.event_date || event.start_time;
 
