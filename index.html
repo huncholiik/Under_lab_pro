@@ -63,60 +63,76 @@ footer{color:var(--muted);font-size:11px;padding:24px 0 12px;text-align:center}
   Example format: https://YOUR_PROJECT_REF.supabase.co/functions/v1/YOUR_FUNCTION_NAME
   Do NOT paste your TheRundown API key here.
 */
-const SUPABASE_FUNCTION_URL = "https://zhhshbvyyqfxtmlghtzw.supabase.co/functions/v1/swift-api";
-const refreshButton = document.getElementById("refresh");
-const games = document.getElementById("games");
-const message = document.getElementById("message");
-const connection = document.getElementById("connection");
-
+  
 refreshButton.addEventListener("click", async () => {
   if (!SUPABASE_FUNCTION_URL) {
-    message.textContent = "The website is published, but the secure Supabase function URL has not been added yet.";
+    message.textContent = "Supabase function URL is missing.";
     return;
   }
+
   refreshButton.disabled = true;
   refreshButton.textContent = "Loading…";
+
   try {
     const response = await fetch(SUPABASE_FUNCTION_URL, {
-  method: "GET",
-  headers: {
-    "apikey":sb_publishable_Fo3HnxjEu6ZHy-9IIoBd3A_PkMzrhHp
-    "Authorization": "Bearer sb_publishable_Fo3HnxjEu6ZHy-9IIoBd3A_PkMzrhHp"
-  }
-});
+      method: "GET",
+      headers: {
+        "apikey": "PASTE_YOUR_PUBLISHABLE_KEY_HERE"
+      }
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || result.success === false) {
+      throw new Error(
+        result.error?.message || result.error || `Request failed (${response.status})`
+      );
+    }
+
     connection.textContent = "Connected";
     connection.style.color = "var(--green)";
-    const data = result.data;
-    const events = Array.isArray(data?.events) ? data.events :
-                   Array.isArray(data?.data) ? data.data :
-                   Array.isArray(data) ? data : [];
+
+    const events = Array.isArray(result.events) ? result.events :
+      Array.isArray(result.data?.events) ? result.data.events :
+      Array.isArray(result.data) ? result.data : [];
+
     if (!events.length) {
       games.className = "empty";
-      games.innerHTML = "<b>Connection successful</b>The data service responded, but no events were returned for this request. Check the selected date, sport and market settings.";
+      games.textContent = "Connection successful, but no events were returned.";
     } else {
       games.className = "list";
       games.textContent = "";
-      events.slice(0,30).forEach(event => {
+
+      events.slice(0, 30).forEach(event => {
         const item = document.createElement("div");
         item.className = "game";
+
         const title = document.createElement("strong");
-        title.textContent = event.event_name || event.name || event.description || "NBA event";
+        title.textContent = event.event_name || event.name || "NBA event";
+
         const detail = document.createElement("small");
-        detail.textContent = event.event_date || event.start_time || "Event details supplied by data provider";
+        detail.textContent = event.event_date || event.start_time || "";
+
         item.append(title, detail);
         games.append(item);
       });
     }
-    message.textContent = "The secure data function responded. Event display depends on the fields returned by the provider.";
+
+    message.textContent = "UNDER LAB PRO data connection successful.";
+
   } catch (error) {
     connection.textContent = "Needs attention";
     connection.style.color = "var(--yellow)";
     message.textContent = "Data connection issue: " + error.message;
+
   } finally {
     refreshButton.disabled = false;
     refreshButton.textContent = "Refresh data";
   }
 });
-</script>
-</body>
-</html>
+
+const SUPABASE_FUNCTION_URL = "https://zhhshbvyyqfxtmlghtzw.supabase.co/functions/v1/swift-api";
+const refreshButton = document.getElementById("refresh");
+const games = document.getElementById("games");
+const message = document.getElementById("message");
+const connection = document.getElementById("connection");
