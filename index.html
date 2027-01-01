@@ -72,7 +72,7 @@ const SUPABASE_FUNCTION_URL =
   "https://zhhshbvyyqfxtmlghtzw.supabase.co/functions/v1/swift-api";
 
 const SUPABASE_PUBLIC_KEY =
-  "PASTE_YOUR_EXISTING_SB_PUBLISHABLE_KEY_HERE";
+  "sb_publishable_Fo3HnxjEu6ZHy-9IIoBd3A_PkMzrhHP";
 
 // PAGE ELEMENTS
 const refreshButton = document.getElementById("refresh");
@@ -90,7 +90,7 @@ refreshButton.addEventListener("click", async () => {
     const response = await fetch(SUPABASE_FUNCTION_URL, {
       method: "GET",
       headers: {
-        "apikey": SUPABASE_PUBLIC_KEY
+        "apikey": "sb_publishable_Fo3HnxjEu6ZHy-9IIoBd3A_PkMzrhHP"
       }
     });
 
