@@ -151,7 +151,7 @@ refreshButton.addEventListener("click", async () => {
         const title = document.createElement("strong");
         title.textContent =
           event.event_name || event.name || "NBA event";
-const detail = document.createElement("small");
+        const detail = document.createElement("small");
         const rawDate = event.event_date || event.start_time;
 
 if (rawDate) {
