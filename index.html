@@ -1,84 +1,111 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d12">
-<title>UNDER LAB PRO | Sports Analytics</title>
+<title>UNDER LAB PRO</title>
+
 <style>
-:root{--bg:#080d12;--panel:#101820;--panel2:#14212a;--line:#24333d;--text:#edf4f5;--muted:#91a2aa;--green:#39e58c;--yellow:#f4c95d;--red:#ff7474}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#163c30 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{max-width:1120px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 24px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:11px}.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#43f39a,#087b4b);display:grid;place-items:center;color:#06130d;font-weight:950;font-size:19px}.brand strong{display:block;letter-spacing:1.3px;font-size:17px}.brand small{color:var(--muted);letter-spacing:2px;font-size:10px}
-.pill{border:1px solid #246747;color:var(--green);border-radius:99px;padding:6px 11px;font-size:11px;font-weight:750;letter-spacing:.7px}
-.hero{padding:32px 0 22px}.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:9px 0 12px;letter-spacing:-1.5px}.hero p{max-width:650px;color:var(--muted);margin:0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.stat,.card{background:linear-gradient(145deg,#121e26,#0d151c);border:1px solid var(--line);border-radius:16px;padding:16px}.stat span{display:block;color:var(--muted);font-size:12px}.stat b{display:block;font-size:20px;margin-top:5px}
-.grid{display:grid;grid-template-columns:1.4fr .8fr;gap:14px}.card h2{font-size:16px;margin:0 0 4px}.sub{color:var(--muted);font-size:12px;margin:0 0 15px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-select,button{font:inherit;border-radius:10px;padding:10px 12px;border:1px solid var(--line);background:#0b1319;color:var(--text)}button{cursor:pointer;font-weight:750}button.primary{background:var(--green);border-color:var(--green);color:#06130d}button:disabled{opacity:.55;cursor:not-allowed}
-.notice{margin-top:14px;border:1px solid #66552b;background:#2a2414;color:#f3d98d;border-radius:12px;padding:12px;font-size:12px}
-.empty{padding:28px 14px;text-align:center;border:1px dashed #344650;border-radius:12px;color:var(--muted)}.empty b{display:block;color:var(--text);margin-bottom:5px}
-.list{display:grid;gap:9px}.game{padding:12px;border:1px solid var(--line);border-radius:12px;background:#0c141a}.game strong{display:block}.game small{color:var(--muted)}
-.feature{padding:12px 0;border-bottom:1px solid var(--line)}.feature:last-child{border:0}.feature b{display:block;font-size:13px}.feature span{font-size:12px;color:var(--muted)}
-footer{color:var(--muted);font-size:11px;padding:24px 0 12px;text-align:center}
-@media(max-width:720px){.wrap{padding:15px}.grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:17px}.top{align-items:flex-start}.pill{white-space:nowrap}}
+:root {
+  --bg:#080d12;
+  --panel:#101820;
+  --line:#263641;
+  --text:#edf4f5;
+  --muted:#91a2ad;
+  --green:#36d399;
+  --yellow:#f5c451;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  padding:22px;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+main { max-width:850px; margin:auto; }
+header {
+  padding:22px 0;
+  border-bottom:1px solid var(--line);
+}
+h1 { margin:0; letter-spacing:2px; }
+h1 span { color:var(--green); }
+.subtitle { color:var(--muted); margin-top:8px; }
+.panel {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:20px;
+  margin-top:22px;
+}
+.status { color:var(--yellow); font-size:14px; }
+button {
+  width:100%;
+  padding:16px;
+  margin-top:18px;
+  border:0;
+  border-radius:9px;
+  background:var(--green);
+  color:#06110e;
+  font-weight:bold;
+  font-size:16px;
+}
+button:disabled { opacity:.6; }
+.game {
+  padding:15px 0;
+  border-bottom:1px solid var(--line);
+}
+.game strong { display:block; }
+.game small { color:var(--muted); }
+#message { color:var(--muted); line-height:1.5; }
+footer {
+  color:var(--muted);
+  font-size:12px;
+  padding:25px 0;
+}
 </style>
 </head>
+
 <body>
-<div class="wrap">
-<header class="top">
-  <div class="brand"><div class="mark">U</div><div><strong>UNDER LAB PRO</strong><small>SPORTS ANALYTICS LAB</small></div></div>
-  <div class="pill">FREE BETA</div>
+<main>
+<header>
+  <h1>UNDER <span>LAB</span> PRO</h1>
+  <div class="subtitle">Sports Analytics • Research • Player Props</div>
 </header>
-<section class="hero">
-  <div class="eyebrow">DATA-DRIVEN PLAYER PROP RESEARCH</div>
-  <h1>Find the edge.<br><span style="color:var(--green)">Respect the numbers.</span></h1>
-  <p>Research player props with recent performance, minutes, matchup context and sportsbook lines. UNDER LAB provides analysis—not guaranteed outcomes.</p>
+
+<section class="panel">
+  <h2>NBA DATA CENTER</h2>
+  <p>Connection: <span id="connection" class="status">Not connected</span></p>
+  <button id="refresh" type="button">Refresh Data</button>
+  <p id="message">Tap Refresh Data to connect to the sports data service.</p>
 </section>
-<section class="stats">
-  <div class="stat"><span>SPORT</span><b>NBA</b></div>
-  <div class="stat"><span>MODE</span><b>Free Beta</b></div>
-  <div class="stat"><span>DATA CONNECTION</span><b id="connection">Not connected</b></div>
+
+<section class="panel">
+  <h2>NBA GAME BOARD</h2>
+  <div id="games">No games loaded yet.</div>
 </section>
-<div class="grid">
-  <main class="card">
-    <div class="toolbar"><div><h2>NBA Game Board</h2><p class="sub">Live events will appear here after the secure data feed is connected.</p></div><button class="primary" id="refresh">Refresh data</button></div>
-    <div id="games" class="empty"><b>Waiting for the live feed</b>Connect your Supabase Edge Function to display NBA events. No sample picks are being presented as real data.</div>
-    <div class="notice" id="message">Setup needed: add your deployed Supabase Edge Function URL in the website configuration. Never put your TheRundown API key in this website.</div>
-  </main>
-  <aside class="card">
-    <h2>UNDER LAB toolkit</h2><p class="sub">Research workflow</p>
-    <div class="feature"><b>Recent form</b><span>Last 5 and last 10 game results.</span></div>
-    <div class="feature"><b>Minutes & role</b><span>Review playing time and rotation changes.</span></div>
-    <div class="feature"><b>Line comparison</b><span>Compare supported sportsbook prop lines.</span></div>
-    <div class="feature"><b>Risk notes</b><span>Flag injuries, volatility and small samples.</span></div>
-    <div class="notice">PRO membership: planned for a later release. Free beta features will remain available without payment.</div>
-  </aside>
-</div>
-<footer>UNDER LAB PRO · Independent sports research · No picks are guaranteed. Check injury news and verify every line with the sportsbook.</footer>
-</div>
+
+<footer>UNDER LAB PRO • Sports research platform</footer>
+</main>
+
 <script>
-/*
-  SETUP:
-  Replace the empty string below with your Supabase Edge Function URL.
-  Example format: https://YOUR_PROJECT_REF.supabase.co/functions/v1/YOUR_FUNCTION_NAME
-  Do NOT paste your TheRundown API key here.
-*/
-// SUPABASE SETTINGS
+"use strict";
+
 const SUPABASE_FUNCTION_URL =
-  "https://zhhshbvyyqfxtmlghtzw.supabase.co/functions/v1/swift-api";
+"https://zhhshbvyyqfxtmlghtzw.supabase.co/functions/v1/swift-api";
 
 const SUPABASE_PUBLIC_KEY =
-  "sb_publishable_Fo3HnxjEu6ZHy-9IIoBd3A_PkMzrhHP";
+"PASTE_YOUR_SB_PUBLISHABLE_KEY_HERE";
 
-// PAGE ELEMENTS
 const refreshButton = document.getElementById("refresh");
 const games = document.getElementById("games");
 const message = document.getElementById("message");
 const connection = document.getElementById("connection");
 
-// REFRESH BUTTON
 refreshButton.addEventListener("click", async () => {
-  refreshButton.enabled = true;
+  refreshButton.disabled = true;
   refreshButton.textContent = "Loading...";
   message.textContent = "Connecting to sports data...";
 
@@ -86,7 +113,7 @@ refreshButton.addEventListener("click", async () => {
     const response = await fetch(SUPABASE_FUNCTION_URL, {
       method: "GET",
       headers: {
-        "apikey": "sb_publishable_Fo3HnxjEu6ZHy-9IIoBd3A_PkMzrhHP"
+        "apikey": SUPABASE_PUBLIC_KEY
       }
     });
 
@@ -96,7 +123,7 @@ refreshButton.addEventListener("click", async () => {
       throw new Error(
         result.error?.message ||
         result.error ||
-        `Request failed (${response.status})`
+        "Request failed: " + response.status
       );
     }
 
@@ -112,11 +139,9 @@ refreshButton.addEventListener("click", async () => {
       : [];
 
     if (events.length === 0) {
-      games.className = "empty";
       games.textContent =
-        "Connected successfully, but no events were returned.";
+        "Connected successfully, but no games were returned.";
     } else {
-      games.className = "list";
       games.textContent = "";
 
       events.slice(0, 30).forEach(event => {
@@ -129,15 +154,14 @@ refreshButton.addEventListener("click", async () => {
 
         const detail = document.createElement("small");
         detail.textContent =
-          event.event_date || event.start_time || "Event details";
+          event.event_date || event.start_time || "";
 
         item.append(title, detail);
-        games.append(item);
+        games.appendChild(item);
       });
     }
 
-    message.textContent =
-      "UNDER LAB PRO successfully contacted the data service.";
+    message.textContent = "Data service responded successfully.";
 
   } catch (error) {
     connection.textContent = "Needs attention";
@@ -146,7 +170,9 @@ refreshButton.addEventListener("click", async () => {
 
   } finally {
     refreshButton.disabled = false;
-    refreshButton.textContent = "Refresh data";
+    refreshButton.textContent = "Refresh Data";
   }
 });
 </script>
+</body>
+</html>
