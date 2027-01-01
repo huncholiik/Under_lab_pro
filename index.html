@@ -77,11 +77,12 @@ refreshButton.addEventListener("click", async () => {
   refreshButton.disabled = true;
   refreshButton.textContent = "Loading…";
   try {
-    const response = await fetch(SUPABASE_FUNCTION_URL, { method: "GET" });
-    const result = await response.json();
-    if (!response.ok || result.success === false) {
-      throw new Error(result.error?.message || result.error || `Request failed (${response.status})`);
-    }
+    const response = await fetch(SUPABASE_FUNCTION_URL, {
+  method: "GET",
+  headers: {
+    "apikey": sb_publishable_Fo3HnxjEu6ZHy-9IIoBd3A_PkMzrhHP
+  }
+});
     connection.textContent = "Connected";
     connection.style.color = "var(--green)";
     const data = result.data;
